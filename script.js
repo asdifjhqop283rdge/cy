@@ -181,3 +181,20 @@ pageViewport.addEventListener("touchend", (e) => {
 
 updateBgmUi();
 renderPage();
+const PASSCODE = "710921";
+const screen = document.getElementById("cyLockScreen");
+const form = document.getElementById("cyLockForm");
+const input = document.getElementById("cyLockInput");
+const msg = document.getElementById("cyLockMsg");
+
+if (sessionStorage.getItem("cy_ok") === "1") screen.style.display = "none";
+
+form?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (input.value === PASSCODE) {
+    sessionStorage.setItem("cy_ok", "1");
+    screen.style.display = "none";
+  } else {
+    msg.textContent = "틀렸어요";
+  }
+});
