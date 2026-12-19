@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>배지은님의 미니홈피</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1) PC 전용: 싸이월드 다이어리 프레임 -->
+  <div class="cy-desktop">
+    <div class="cy-book-wrapper">
+      <main class="cy-outer-cover" aria-label="배지은님의 미니홈피">
+        <div class="cy-dashed-frame">
+          <aside class="cy-left-pane">
+            <div class="cy-counter-bar">
+              TODAY <span class="accent-num pc-today">283</span> | TOTAL <span class="pc-total">28388</span>
+            </div>
+
+            <div class="cy-left-box">
+              <div class="profile-photo-box">
+                <img src="./images/E678A92E-1BC8-4589-88ED-E2D2176620BC.jpg" alt="프로필 사진" />
+              </div>
+              <div class="today-is-box">
+                <span class="label">TODAY IS..</span>
+                <span class="mood">🎵 즐거움</span>
+              </div>
+              <p class="profile-bio">ㄱㄱㅅ ㅂㅂ♥</p>
+            </div>
+          </aside>
+
+          <div class="cy-center-rings" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <section class="cy-right-pane">
+            <header class="cy-main-header">
+              <h1 class="home-title pc-home-title">배지은님의 미니홈피</h1>
+              <span class="home-url">http://www.cyworld.com/jieun</span>
+            </header>
+
+            <div class="cy-right-box">
+              <article class="diary-page pc-diary-page"></article>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <nav class="cy-side-tabs" aria-label="PC 미니홈피 메뉴 탭">
+        <button type="button" class="side-tab active" data-page="0">홈</button>
+        <button type="button" class="side-tab" data-page="1">01</button>
+        <button type="button" class="side-tab" data-page="2">02</button>
+        <button type="button" class="side-tab" data-page="3">03</button>
+        <button type="button" class="side-tab" data-page="4">04</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2) 모바일 전용: 프레임 없는 미니홈피 -->
+  <div class="m-app">
+    <header class="m-topbar">
+      <div class="m-topbar-row">
+        <h1 class="m-title" id="homeTitleBtn">배지은님의 미니홈피</h1>
+        <div class="m-counter">
+          TODAY <span id="todayCount">283</span> · TOTAL <span id="totalCount">28388</span>
+        </div>
+      </div>
+
+      <nav class="m-tabs" aria-label="모바일 미니홈피 메뉴">
+        <button type="button" class="m-tab active" data-page="0">홈</button>
+        <button type="button" class="m-tab" data-page="1">01</button>
+        <button type="button" class="m-tab" data-page="2">02</button>
+        <button type="button" class="m-tab" data-page="3">03</button>
+        <button type="button" class="m-tab" data-page="4">04</button>
+      </nav>
+    </header>
+
+    <main class="m-main" id="pageViewport">
+      <section class="m-profile-card" aria-label="프로필">
+        <div class="m-avatar">
+          <img src="./images/E678A92E-1BC8-4589-88ED-E2D2176620BC.jpg" alt="프로필 사진" />
+        </div>
+        <div class="m-profile-meta">
+          <div class="m-mood-chip">
+            <span class="label">TODAY IS..</span>
+            <span>🎵 즐거움</span>
+          </div>
+          <p class="m-bio">ㄱㄱㅅ ㅂㅂ♥</p>
+        </div>
+      </section>
+
+      <article class="m-content" id="diaryPage"></article>
+    </main>
+
+    <footer class="m-bgm-bar" id="guestStrip" role="button" tabindex="0" aria-label="BGM 재생 및 곡 변경">
+      <span class="m-bgm-badge">♪ BGM</span>
+      <span class="m-bgm-title" id="guestStripText">윤하 - 비밀번호 486</span>
+      <span class="m-bgm-action" id="guestStripHint">탭 ▶</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
