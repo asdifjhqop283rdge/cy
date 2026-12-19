@@ -182,7 +182,7 @@ pageViewport.addEventListener("touchend", (e) => {
 updateBgmUi();
 renderPage();
 (() => {
-  const PASSCODE = "바꾼비번";
+  const PASSCODE = "710921";
   const screen = document.getElementById("cyLockScreen");
   const form = document.getElementById("cyLockForm");
   const input = document.getElementById("cyLockInput");
@@ -213,7 +213,7 @@ renderPage();
     if (typed === PASSCODE) {
       hideLock();
     } else if (msg) {
-      msg.textContent = "틀렸어요";
+      msg.textContent = "다시 시도하세요";
     }
   };
 
