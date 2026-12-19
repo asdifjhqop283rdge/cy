@@ -7,6 +7,13 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="cyLockScreen" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#ffeef5;">
+  <form id="cyLockForm" style="background:#fff;padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:8px;">
+    <input id="cyLockInput" type="password" placeholder="암호" />
+    <button type="submit">열기</button>
+    <p id="cyLockMsg"></p>
+  </form>
+</div>
   <!-- 1) PC 전용: 싸이월드 다이어리 프레임 -->
   <div class="cy-desktop">
     <div class="cy-book-wrapper">
