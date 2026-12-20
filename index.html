@@ -7,11 +7,37 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="cyLockScreen" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#ffeef5;">
-  <form id="cyLockForm" style="background:#fff;padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:8px;">
-    <input id="cyLockInput" type="password" placeholder="암호" />
-    <button type="submit">열기</button>
-    <p id="cyLockMsg"></p>
+  <div id="cyLockScreen" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 20% 20%,#e6fff8 0%,#ffeaf4 55%,#f3e8ff 100%);font-family:'DungGeunMo','Malgun Gothic',sans-serif;">
+  <form id="cyLockForm" style="width:100%;max-width:310px;background:#ffffff;border:2px solid #8ad8c7;border-radius:14px;box-shadow:4px 4px 0 #b8e8dc;overflow:hidden;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:linear-gradient(90deg,#9be7d8,#ffc6e0);color:#2d3a3a;font-size:12px;font-weight:700;letter-spacing:-0.3px;">
+      <span>✿ 배지은님의 미니홈피 ✿</span>
+      <span style="font-size:11px;opacity:0.8;">_ □ ×</span>
+    </div>
+
+    <div style="padding:18px 16px 16px;text-align:center;">
+      <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#2f3635;">일촌 전용 공간입니다</p>
+      <p style="margin:0 0 14px;font-size:12px;color:#6f7d7b;line-height:1.45;">
+        비밀번호를 입력해야 입장할 수 있어요<br />(힌트: 기성이랑 지은이 생일 여섯 자리)
+      </p>
+
+      <div style="display:flex;gap:6px;">
+        <input
+          id="cyLockInput"
+          type="password"
+          placeholder="비밀번호 입력..."
+          autocomplete="off"
+          style="flex:1;min-width:0;padding:9px 11px;border:1.5px solid #9ad9cb;border-radius:8px;background:#f9fffd;font-size:13px;color:#222;outline:none;"
+        />
+        <button
+          type="submit"
+          style="padding:9px 14px;border:1.5px solid #59b5a2;border-radius:8px;background:linear-gradient(180deg,#b7f3e6,#7fd8c5);color:#1d4940;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;"
+        >
+          입장
+        </button>
+      </div>
+
+      <p id="cyLockMsg" style="min-height:16px;margin:9px 0 0;font-size:12px;font-weight:600;color:#e05288;"></p>
+    </div>
   </form>
 </div>
   <!-- 1) PC 전용: 싸이월드 다이어리 프레임 -->
