@@ -6,19 +6,16 @@ const PHOTOS = [
 ];
 
 const TRACKS = [
-  { title: "윤하 - 비밀번호 486", src: "./audio/song1.mp3" },
-  { title: "Taylor Swift - Paper Rings", src: "./audio/song2.mp3" },
-  { title: "허밍어반스테레오 - Hawaiian Couple", src: "./audio/song3.mp3" },
-  { title: "러브홀릭 - 슈퍼스타", src: "./audio/song4.mp3" }
+  { title: "윤하 - 비밀번호 486" },
+  { title: "Taylor Swift - Paper Rings" },
+  { title: "허밍어반스테레오 - Hawaiian Couple" },
+  { title: "러브홀릭 - 슈퍼스타" }
 ];
 
 const START_DATE = new Date(2025, 11, 19);
-const bgmAudio = new Audio();
-bgmAudio.loop = false;
 
 let currentPage = 0;
 let trackIndex = 0;
-let isPlaying = false;
 let touchStartX = 0;
 
 const mobilePage = document.getElementById("diaryPage");
@@ -40,54 +37,23 @@ function getAutoDDay() {
 }
 
 function updateBgmUi() {
-  guestStripText.textContent = TRACKS[trackIndex].title;
-  guestStripHint.textContent = isPlaying ? "다음곡 ⏭" : "탭 ▶";
+  const currentTitle = TRACKS[trackIndex].title;
+  if (guestStripText) guestStripText.textContent = currentTitle;
+  if (guestStripHint) guestStripHint.textContent = "";
+
   const pcBar = document.getElementById("pcBgmBar");
   if (pcBar) {
-    pcBar.querySelector(".m-bgm-title").textContent = TRACKS[trackIndex].title;
-    pcBar.querySelector(".m-bgm-action").textContent = isPlaying ? "다음곡 ⏭" : "탭 ▶";
+    const pcTitle = pcBar.querySelector(".m-bgm-title");
+    const pcAction = pcBar.querySelector(".m-bgm-action");
+    if (pcTitle) pcTitle.textContent = currentTitle;
+    if (pcAction) pcAction.textContent = "";
   }
 }
 
-async function toggleOrNextTrack() {
-  const track = TRACKS[trackIndex];
-  const targetUrl = new URL(track.src, location.href).href;
-
-  if (!isPlaying) {
-    if (bgmAudio.src !== targetUrl) bgmAudio.src = track.src;
-    try {
-      await bgmAudio.play();
-      isPlaying = true;
-    } catch (_) {
-      trackIndex = (trackIndex + 1) % TRACKS.length;
-      isPlaying = false;
-    }
-  } else {
-    bgmAudio.pause();
-    trackIndex = (trackIndex + 1) % TRACKS.length;
-    bgmAudio.src = TRACKS[trackIndex].src;
-    try {
-      await bgmAudio.play();
-      isPlaying = true;
-    } catch (_) {
-      isPlaying = false;
-    }
-  }
-  updateBgmUi();
-}
-
-guestStrip.addEventListener("click", toggleOrNextTrack);
-bgmAudio.addEventListener("ended", async () => {
+setInterval(() => {
   trackIndex = (trackIndex + 1) % TRACKS.length;
-  bgmAudio.src = TRACKS[trackIndex].src;
-  try {
-    await bgmAudio.play();
-    isPlaying = true;
-  } catch (_) {
-    isPlaying = false;
-  }
   updateBgmUi();
-});
+}, 4000);
 
 function buildPageMarkup(includePcBgm = false) {
   if (currentPage === 0) {
@@ -118,7 +84,6 @@ function buildPageMarkup(includePcBgm = false) {
         <div class="m-bgm-bar" id="pcBgmBar" style="position:static;transform:none;width:100%;max-width:none;">
           <span class="m-bgm-badge">♪ BGM</span>
           <span class="m-bgm-title">${TRACKS[trackIndex].title}</span>
-          <span class="m-bgm-action">${isPlaying ? "다음곡 ⏭" : "탭 ▶"}</span>
         </div>
       ` : ""}
     `;
