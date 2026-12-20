@@ -7,17 +7,17 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="cyLockScreen" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 20% 20%,#e6fff8 0%,#ffeaf4 55%,#f3e8ff 100%);font-family:'DungGeunMo','Malgun Gothic',sans-serif;">
-  <form id="cyLockForm" style="width:100%;max-width:310px;background:#ffffff;border:2px solid #8ad8c7;border-radius:14px;box-shadow:4px 4px 0 #b8e8dc;overflow:hidden;">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:linear-gradient(90deg,#9be7d8,#ffc6e0);color:#2d3a3a;font-size:12px;font-weight:700;letter-spacing:-0.3px;">
+<div id="cyLockScreen" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background-color:#e9fbf6;background-image:radial-gradient(#9ce6d4 1.5px,transparent 1.5px);background-size:14px 14px;font-family:'DungGeunMo','Malgun Gothic',sans-serif;">
+  <form id="cyLockForm" style="width:100%;max-width:310px;background:#ffffff;border:2px solid #49bfa6;border-radius:4px;box-shadow:5px 5px 0 #9ee8d7;overflow:hidden;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:repeating-linear-gradient(90deg,#8be6d1 0 6px,#a2efe0 6px 12px);border-bottom:2px solid #49bfa6;color:#184d42;font-size:12px;font-weight:700;letter-spacing:0.5px;">
       <span>✿ 배지은님의 미니홈피 ✿</span>
-      <span style="font-size:11px;opacity:0.8;">_ □ ×</span>
+      <span style="font-size:11px;">[ _ □ × ]</span>
     </div>
 
-    <div style="padding:18px 16px 16px;text-align:center;">
-      <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#2f3635;">일촌 전용 공간입니다</p>
-      <p style="margin:0 0 14px;font-size:12px;color:#6f7d7b;line-height:1.45;">
-        비밀번호를 입력해야 입장할 수 있어요<br />(힌트: 기성이랑 지은이 생일 여섯 자리)
+    <div style="padding:18px 16px 16px;text-align:center;background-image:radial-gradient(#d8f7ef 1px,transparent 1px);background-size:10px 10px;">
+      <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#1a5246;">일촌 전용 공간입니다</p>
+      <p style="margin:0 0 14px;font-size:12px;color:#4e8579;line-height:1.45;">
+        (힌트: 기성이랑 지은이 생일 여섯 자리)
       </p>
 
       <div style="display:flex;gap:6px;">
@@ -26,16 +26,20 @@
           type="password"
           placeholder="비밀번호 입력..."
           autocomplete="off"
-          style="flex:1;min-width:0;padding:9px 11px;border:1.5px solid #9ad9cb;border-radius:8px;background:#f9fffd;font-size:13px;color:#222;outline:none;"
+          style="flex:1;min-width:0;padding:9px 11px;border:2px dashed #66cdb6;border-radius:2px;background:#f5fffc;font-size:13px;color:#184d42;outline:none;"
         />
         <button
           type="submit"
-          style="padding:9px 14px;border:1.5px solid #59b5a2;border-radius:8px;background:linear-gradient(180deg,#b7f3e6,#7fd8c5);color:#1d4940;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;"
+          style="padding:9px 14px;border:2px solid #359c86;border-radius:2px;background:#7be3cb;box-shadow:2px 2px 0 #359c86;color:#134238;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;"
         >
-          입장
+          입장!
         </button>
       </div>
 
+      <p id="cyLockMsg" style="min-height:16px;margin:9px 0 0;font-size:12px;font-weight:700;color:#1d7a66;"></p>
+    </div>
+  </form>
+</div>
       <p id="cyLockMsg" style="min-height:16px;margin:9px 0 0;font-size:12px;font-weight:600;color:#e05288;"></p>
     </div>
   </form>
